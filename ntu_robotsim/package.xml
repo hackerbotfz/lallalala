@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<package format="3">
+
+  <n>ntu_robotsim</n>
+
+  <version>0.0.1</version>
+
+  <description>
+    NTU Robot Simulation package – cognitive computing coursework.
+    Includes Tasks 1–10: basic mapping, navigation, object detection,
+    traffic-sign recognition, Nav2, landmark database, advanced object
+    counting, Visual Odometry (Task 9 via RTAB-Map), and real-robot SLAM.
+  </description>
+
+  <maintainer email="kalhan.munasingarachchige.2023@ntu.ac.uk">Kalhan Boralessa</maintainer>
+
+  <license>Apache 2.0</license>
+
+  <!-- Build tools -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <!-- Core ROS2 -->
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>message_filters</depend>
+
+  <!-- Simulation -->
+  <depend>ros_gz_sim</depend>
+  <depend>ros_gz_bridge</depend>
+  <depend>ros_gz_interfaces</depend>
+
+  <!-- Navigation -->
+  <depend>nav2_bringup</depend>
+  <depend>nav2_msgs</depend>
+
+  <!-- Task 9: RTAB-Map Visual Odometry
+       rtabmap_odom  = rgbd_odometry node
+       rtabmap_slam  = rtabmap SLAM node
+       rtabmap_viz   = rtabmapviz optional 3D visualiser
+       rtabmap_sync  = rgbd_sync helper -->
+  <depend>rtabmap_ros</depend>
+  <depend>rtabmap_odom</depend>
+  <depend>rtabmap_slam</depend>
+  <depend>rtabmap_viz</depend>
+  <depend>rtabmap_sync</depend>
+  <depend>rtabmap_msgs</depend>
+  <depend>rtabmap_launch</depend>
+
+  <!-- Visualisation -->
+  <depend>rviz2</depend>
+  <depend>rviz_default_plugins</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros gazebo_plugin_path="lib"/>
+    <gazebo_ros gazebo_model_path="${prefix}/models"/>
+    <gazebo_ros gazebo_media_path="${prefix}/worlds"/>
+  </export>
+
+</package>

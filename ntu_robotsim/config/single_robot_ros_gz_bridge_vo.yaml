@@ -1,0 +1,76 @@
+# single_robot_ros_gz_bridge_vo.yaml
+# -----------------------------------
+# Extended bridge configuration for Task 9 (Visual Odometry / RTAB-Map).
+#
+# Adds the RGBD depth-image channel on top of the existing bridge entries so
+# that rtabmap_odom/rgbd_odometry can receive synchronised RGB + depth frames.
+#
+# All topic names here are WITHOUT the robot namespace prefix; the launch file
+# (rtabmap_vo.launch.py) injects the namespace at runtime via
+# _namespace_bridge_config().
+
+# ── LiDAR point cloud ──────────────────────────────────────────────────────
+- ros_topic_name: "velodyne_points"
+  gz_topic_name: "laser_scan/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "ignition.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+# ── RGB camera image ────────────────────────────────────────────────────────
+- ros_topic_name: "rgbd_camera/image"
+  gz_topic_name: "rgbd_camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  direction: GZ_TO_ROS
+
+# ── Depth image  ← NEW for Task 9 / RTAB-Map ───────────────────────────────
+# Ignition Gazebo's RGBD plugin publishes the depth image on the
+# "<topic>/depth_image" sub-topic.  We bridge it to ROS2 so that
+# rtabmap_odom/rgbd_odometry receives both modalities.
+- ros_topic_name: "rgbd_camera/depth_image"
+  gz_topic_name: "rgbd_camera/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  direction: GZ_TO_ROS
+
+# ── RGBD point cloud ────────────────────────────────────────────────────────
+- ros_topic_name: "rgbd_camera/points"
+  gz_topic_name: "rgbd_camera/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "ignition.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+# ── Camera info ─────────────────────────────────────────────────────────────
+- ros_topic_name: "rgbd_camera/camera_info"
+  gz_topic_name: "rgbd_camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "ignition.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# ── IMU ─────────────────────────────────────────────────────────────────────
+- ros_topic_name: "imu/data"
+  gz_topic_name: "imu/data"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "ignition.msgs.IMU"
+  direction: GZ_TO_ROS
+
+# ── Ground-truth odometry (for VO evaluation) ───────────────────────────────
+- ros_topic_name: "odom_ground_truth"
+  gz_topic_name: "odom_ground_truth"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "ignition.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+# ── Velocity command ────────────────────────────────────────────────────────
+- ros_topic_name: "cmd_vel"
+  gz_topic_name: "cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "ignition.msgs.Twist"
+  direction: ROS_TO_GZ
+
+# ── Simulation clock ────────────────────────────────────────────────────────
+- ros_topic_name: "clock"
+  gz_topic_name: "clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "ignition.msgs.Clock"
+  direction: GZ_TO_ROS

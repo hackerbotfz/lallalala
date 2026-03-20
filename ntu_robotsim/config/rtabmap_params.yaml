@@ -1,0 +1,97 @@
+# rtabmap_params.yaml
+# --------------------
+# RTAB-Map parameters tuned for the NTU JetBot / cwmaze simulation.
+#
+# These are loaded by both the rgbd_odometry and rtabmap nodes.
+# Override individual values via launch arguments if needed.
+#
+# JetBot camera intrinsics (from model.sdf):
+#   fx = fy = 462.1,  cx = 320.5,  cy = 180.5
+#   resolution: 640 × 360,  depth range: 0.1 – 10 m,  FPS: 15
+# ──────────────────────────────────────────────────────────────────────────────
+
+rtabmap_rgbd_odometry:
+  ros__parameters:
+
+    # ── Frames ───────────────────────────────────────────────────────────────
+    frame_id:           "atlas/base_link"
+    odom_frame_id:      "odom"
+    publish_tf:         true
+    wait_for_transform: 0.2
+
+    # ── Subscriptions ─────────────────────────────────────────────────────────
+    subscribe_depth:      true
+    subscribe_rgb:        true
+    subscribe_scan:       false
+    subscribe_scan_cloud: false
+    approx_sync:          true
+    queue_size:           10
+
+    # ── Feature Detection ─────────────────────────────────────────────────────
+    # ORB (9) – binary descriptor, fast, good on maze texture
+    Vis/FeatureType:      "9"
+    Vis/MaxFeatures:      "1000"
+    Vis/MinInliers:       "15"
+    Vis/InlierDistance:   "0.1"
+    Vis/EstimationType:   "1"     # 1 = PnP (RGB-D)
+    Vis/PnPReprojError:   "2.0"
+    Vis/PnPIterations:    "100"
+    Vis/CorType:          "1"     # 1 = BF Hamming (ORB)
+
+    # ── Odometry Strategy ─────────────────────────────────────────────────────
+    # Frame-to-map (0): matches current frame against a local sub-map.
+    # More robust than pure frame-to-frame in slow corridors.
+    Odom/Strategy:        "0"
+    OdomF2M/MaxSize:      "1000"
+    Odom/ResetCountdown:  "0"
+    Odom/GuessMotion:     "true"
+
+    # ── Depth Filtering ───────────────────────────────────────────────────────
+    RGBD/DepthMax:  "8.0"   # m – set below the 10 m sensor far-clip
+    RGBD/DepthMin:  "0.15"  # m – avoid near-field noise
+
+    use_sim_time: true
+
+
+rtabmap_slam:
+  ros__parameters:
+
+    # ── Frames ───────────────────────────────────────────────────────────────
+    frame_id:       "atlas/base_link"
+    odom_frame_id:  "odom"
+    map_frame_id:   "map"
+
+    # ── Subscriptions ─────────────────────────────────────────────────────────
+    subscribe_depth:      true
+    subscribe_rgb:        true
+    subscribe_scan:       false
+    subscribe_scan_cloud: false
+    approx_sync:          true
+    queue_size:           10
+
+    # ── Memory / Keyframe Selection ───────────────────────────────────────────
+    Mem/IncrementalMemory:   "true"
+    Mem/InitWMWithAllNodes:  "false"
+    RGBD/LinearUpdate:       "0.01"   # m   – add keyframe every 1 cm
+    RGBD/AngularUpdate:      "0.01"   # rad – add keyframe every ~0.5°
+
+    # ── Loop Closure ─────────────────────────────────────────────────────────
+    RGBD/ProximityBySpace:        "true"
+    RGBD/ProximityMaxGraphDepth:  "0"
+    Vis/MinInliers:               "15"
+
+    # ── Occupancy Grid ────────────────────────────────────────────────────────
+    Grid/Sensor:     "1"      # 1 = from depth sensor
+    Grid/RayTracing: "true"
+    Grid/3D:         "false"
+    Grid/RangeMax:   "5.0"    # m
+    Grid/CellSize:   "0.05"   # m – 5 cm resolution
+
+    # ── Depth Filtering ───────────────────────────────────────────────────────
+    RGBD/DepthMax: "8.0"
+    RGBD/DepthMin: "0.15"
+
+    # ── SLAM Budget ───────────────────────────────────────────────────────────
+    Rtabmap/TimeThr: "700"    # ms – drop SLAM update if over budget
+
+    use_sim_time: true
